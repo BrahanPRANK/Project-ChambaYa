@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "ChambaYa Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000/api" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" },
+    { "key": "districtId", "value": "" },
+    { "key": "professionId", "value": "" },
+    { "key": "workPostId", "value": "" },
+    { "key": "applicationId", "value": "" },
+    { "key": "conversationId", "value": "" },
+    { "key": "dealId", "value": "" },
+    { "key": "providerPostId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Cliente Demo\",\n  \"email\": \"cliente.demo@test.com\",\n  \"password\": \"123456\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"cliente.demo@test.com\",\n  \"password\": \"123456\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Catalog - Districts",
+      "request": { "method": "GET", "url": "{{baseUrl}}/catalog/districts" }
+    },
+    {
+      "name": "Catalog - Professions",
+      "request": { "method": "GET", "url": "{{baseUrl}}/catalog/professions" }
+    },
+    {
+      "name": "Users - Update Me",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/users/me",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Proveedor demo\",\n  \"yearsExperience\": 5,\n  \"districtId\": \"{{districtId}}\",\n  \"mainProfessionId\": \"{{professionId}}\",\n  \"secondaryProfessionIds\": [],\n  \"availability\": \"AVAILABLE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Work Posts - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/work-posts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Necesito electricista\",\n  \"description\": \"Revisar tomacorrientes de una vivienda.\",\n  \"budget\": 80,\n  \"urgency\": \"MEDIUM\",\n  \"districtId\": \"{{districtId}}\",\n  \"professionIds\": [\"{{professionId}}\"],\n  \"images\": []\n}"
+        }
+      }
+    },
+    {
+      "name": "Work Posts - List",
+      "request": { "method": "GET", "url": "{{baseUrl}}/work-posts" }
+    },
+    {
+      "name": "Applications - Apply",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/applications/work-posts/{{workPostId}}"
+      }
+    },
+    {
+      "name": "Conversations - Mine",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/conversations"
+      }
+    },
+    {
+      "name": "Premium - Checkout",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/premium/checkout",
+        "body": { "mode": "raw", "raw": "{\n  \"amount\": 8,\n  \"currency\": \"PEN\"\n}" }
+      }
+    }
+  ]
+}

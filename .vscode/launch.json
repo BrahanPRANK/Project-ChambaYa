@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ChambaYa App - Celular fisico",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "app_chambaya",
+      "toolArgs": [
+        "--dart-define",
+        "API_BASE_URL=http://192.168.0.100:4000/api",
+        "--dart-define",
+        "GOOGLE_SERVER_CLIENT_ID=75588190927-md20kasjij8cgss5c1i79v7u4lahefdl.apps.googleusercontent.com"
+      ]
+    },
+    {
+      "name": "ChambaYa App - Emulador Android",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "app_chambaya",
+      "toolArgs": [
+        "--dart-define",
+        "API_BASE_URL=http://10.0.2.2:4000/api",
+        "--dart-define",
+        "GOOGLE_SERVER_CLIENT_ID=75588190927-md20kasjij8cgss5c1i79v7u4lahefdl.apps.googleusercontent.com"
+      ]
+    }
+  ]
+}

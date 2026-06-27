@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ChambaYa</string>
+    <!-- Web client ID from Google Cloud Console, needed by Google Sign-In -->
+    <string name="default_web_client_id" translatable="false">75588190927-md20kasjij8cgss5c1i79v7u4lahefdl.apps.googleusercontent.com</string>
+    <!-- Replace these values with Facebook Login settings from Meta for Developers -->
+    <string name="facebook_app_id" translatable="false">27119092634384253</string>
+    <string name="facebook_client_token" translatable="false">8f73b4efde3f3e42495619f2c409d8c0</string>
+    <string name="fb_login_protocol_scheme" translatable="false">fb27119092634384253</string>
+</resources>

@@ -1,0 +1,11 @@
+{
+  "watch": ["src", "prisma", "package.json", ".env"],
+  "ext": "js,json,prisma,env",
+  "ignore": [
+    "app_chambaya/**",
+    "node_modules/**",
+    "docs/**",
+    "build/**",
+    "coverage/**"
+  ]
+}
